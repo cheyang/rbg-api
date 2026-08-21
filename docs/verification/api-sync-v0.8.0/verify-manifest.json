@@ -1,0 +1,33 @@
+{
+  "_comment": "Verification harness for rbg-api PR #4 (types sync v0.7.0-alpha.3 -> v0.8.0-alpha.5). The repo is types-only (no controllers/webhooks), so the harness is a single deterministic unit layer proving (a) generated DeepCopy independence for the new nested-map/pointer types and the new root CRD type, and (b) the new restart-policy helper precedence/defaults. Contract polarity: all PASS on the correct PR-head code; a shallow-copy bug was injected for the harness-bites check and flipped B1 red, then reverted. Production code is untouched — only the two verify_*.go test files and this docs tree are added.",
+  "topic": "api-sync-v0.8.0",
+  "pr": "https://github.com/sgl-project/rbg-api/pull/4",
+  "harnessPaths": [
+    "docs/verification/api-sync-v0.8.0",
+    "workloads/v1alpha2/verify_deepcopy_test.go",
+    "workloads/v1alpha2/verify_restartpolicy_test.go"
+  ],
+  "layers": {
+    "unit": {
+      "kind": "gotest",
+      "cmd": "go test ./workloads/v1alpha2/ -run 'TestVerify' -json"
+    }
+  },
+  "findings": [
+    { "id": "B1", "polarity": "contract", "layer": "unit", "match": [
+      "TestVerifyDeepCopy_RoleInstanceStatus_NestedMapBaselines",
+      "TestVerifyDeepCopy_RestartPolicyConfig_PointerIndependence",
+      "TestVerifyDeepCopy_RoleBasedGroupWarmup_RootObject"
+    ] },
+    { "id": "B2", "polarity": "contract", "layer": "unit", "match": [
+      "TestVerifyResolveRestartPolicyConfig_Precedence"
+    ] },
+    { "id": "B3", "polarity": "contract", "layer": "unit", "match": [
+      "TestVerifyRoleInstanceSpec_DelayGetters"
+    ] },
+    { "id": "B4", "polarity": "contract", "layer": "unit", "match": [
+      "TestVerifyRoleInstanceSpec_GetRestartPolicy"
+    ] }
+  ],
+  "liveNote": "No live (L3) layer: rbg-api is an API-types module with no controller/webhook binary to run. Behavioral CRD validation (CEL XValidation rules) is exercised by the downstream rbg controller repo's CRD generation + envtest, not in this repo. Build/vet/generate-idempotency evidence captured in results/build-vet-generate.txt."
+}

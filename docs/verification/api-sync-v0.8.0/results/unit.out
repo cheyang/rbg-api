@@ -1,0 +1,26 @@
+=== RUN   TestVerifyDeepCopy_RoleInstanceStatus_NestedMapBaselines
+--- PASS: TestVerifyDeepCopy_RoleInstanceStatus_NestedMapBaselines (0.00s)
+=== RUN   TestVerifyDeepCopy_RestartPolicyConfig_PointerIndependence
+--- PASS: TestVerifyDeepCopy_RestartPolicyConfig_PointerIndependence (0.00s)
+=== RUN   TestVerifyDeepCopy_RoleBasedGroupWarmup_RootObject
+--- PASS: TestVerifyDeepCopy_RoleBasedGroupWarmup_RootObject (0.00s)
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence/cfg_type_wins_over_legacy
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence/legacy_wins_when_cfg_type_empty
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence/default_when_both_empty
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence/nil_cfg_falls_to_legacy
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence/nil_cfg_falls_to_default_when_no_legacy
+=== RUN   TestVerifyResolveRestartPolicyConfig_Precedence/cfg_delays_preserved_when_type_folded_from_legacy
+--- PASS: TestVerifyResolveRestartPolicyConfig_Precedence (0.00s)
+    --- PASS: TestVerifyResolveRestartPolicyConfig_Precedence/cfg_type_wins_over_legacy (0.00s)
+    --- PASS: TestVerifyResolveRestartPolicyConfig_Precedence/legacy_wins_when_cfg_type_empty (0.00s)
+    --- PASS: TestVerifyResolveRestartPolicyConfig_Precedence/default_when_both_empty (0.00s)
+    --- PASS: TestVerifyResolveRestartPolicyConfig_Precedence/nil_cfg_falls_to_legacy (0.00s)
+    --- PASS: TestVerifyResolveRestartPolicyConfig_Precedence/nil_cfg_falls_to_default_when_no_legacy (0.00s)
+    --- PASS: TestVerifyResolveRestartPolicyConfig_Precedence/cfg_delays_preserved_when_type_folded_from_legacy (0.00s)
+=== RUN   TestVerifyRoleInstanceSpec_GetRestartPolicy
+--- PASS: TestVerifyRoleInstanceSpec_GetRestartPolicy (0.00s)
+=== RUN   TestVerifyRoleInstanceSpec_DelayGetters
+--- PASS: TestVerifyRoleInstanceSpec_DelayGetters (0.00s)
+PASS
+ok  	sigs.k8s.io/rbgs/api/workloads/v1alpha2	0.151s
